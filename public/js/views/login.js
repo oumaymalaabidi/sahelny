@@ -3,76 +3,79 @@ import { escapeHTML } from '../format.js';
 import { icon, logoMark, toast } from '../ui.js';
 
 const DEMO_ACCOUNTS = [
-  { role: 'Bank agent', username: 'bank1', password: 'Bank@123' },
-  { role: 'Insurance agent', username: 'insurance1', password: 'Insure@123' },
-  { role: 'Supervisor', username: 'supervisor1', password: 'Supervisor@123' },
-  { role: 'Client portal', username: 'client1', password: 'Client@123' },
+  { role: 'Bank agent', username: 'bank1', password: 'Bank@123', initials: 'BA' },
+  { role: 'Insurance agent', username: 'insurance1', password: 'Insure@123', initials: 'IA' },
+  { role: 'Supervisor', username: 'supervisor1', password: 'Supervisor@123', initials: 'SU' },
+  { role: 'Client portal', username: 'client1', password: 'Client@123', initials: 'CL' },
 ];
 
 export function renderLogin(root, { onLogin }) {
   root.innerHTML = `
-    <div class="flex min-h-screen flex-col bg-slate-50">
-      <header class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">
-        <div class="flex items-center gap-2.5">
-          ${logoMark('h-8 w-8 rounded-lg')}
-          <span class="text-base font-bold tracking-tight text-slate-900">Sahelny</span>
+    <div class="login-page">
+      <section class="login-visual">
+        <div class="login-visual-grid" aria-hidden="true"></div>
+        <header class="login-brand">
+          <span class="login-brand-mark">${logoMark('h-9 w-9 rounded-xl')}</span>
+          <span>Sahelny</span>
+          <span class="login-brand-tag">FINANCE · INSURANCE</span>
+        </header>
+        <div class="login-hero">
+          <span class="login-eyebrow"><span></span> THE SMARTER FINANCIAL DESK</span>
+          <h1>One platform.<br><em>Every decision,</em><br>made simpler.</h1>
+          <p>Connect banking and insurance workflows in one secure workspace, from the first client interaction to the final human decision.</p>
+          <div class="login-feature-list">
+            <div><span>${icon('shield', 'h-5 w-5')}</span><section><strong>Secure by design</strong><small>Role-based access and traceable decisions</small></section></div>
+            <div><span>${icon('sparkles', 'h-5 w-5')}</span><section><strong>AI-assisted review</strong><small>Document checks and intelligent evaluation</small></section></div>
+            <div><span>${icon('activity', 'h-5 w-5')}</span><section><strong>One clear overview</strong><small>Requests, status and follow-up in one place</small></section></div>
+          </div>
         </div>
-        <span class="text-[0.65rem] font-medium text-slate-400">Bancassurance & underwriting</span>
-      </header>
+        <div class="login-visual-footer"><span>SAHELNY WORKSPACE</span><span>BUILT FOR PEOPLE. POWERED BY INTELLIGENCE.</span></div>
+        <div class="login-orbit login-orbit-one"></div><div class="login-orbit login-orbit-two"></div>
+      </section>
 
-      <main class="flex flex-1 items-start justify-center px-4 py-10 sm:py-16">
-        <div class="w-full max-w-md">
-          <div class="rounded-xl border border-slate-200 bg-white p-6 sm:p-7">
-            <h1 class="text-xl font-bold tracking-tight text-slate-900">Sign in</h1>
-            <p class="mt-1 text-sm text-slate-500">Access your counter, underwriting queue, or client status portal.</p>
-
-            <form class="mt-6 space-y-4" id="login-form" novalidate>
-              <div id="login-error" class="hidden items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-medium text-rose-700" role="alert">
-                ${icon('x-circle', 'mt-0.5 h-4 w-4 shrink-0')}
-                <span data-error-text></span>
-              </div>
-
-              <div>
-                <label class="field-label" for="username">Username</label>
-                <input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="e.g. bank1" required />
-              </div>
-
-              <div>
-                <label class="field-label" for="password">Password</label>
-                <div class="relative">
-                  <input class="input pr-10" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
-                  <button type="button" id="toggle-password" class="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Show password">
-                    <span data-eye-show>${icon('eye', 'h-4 w-4')}</span>
-                    <span data-eye-hide class="hidden">${icon('eye-off', 'h-4 w-4')}</span>
-                  </button>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary w-full" id="login-button">
-                <span data-button-label>Sign in</span>
-                <span data-button-spinner class="hidden sahelny-spinner"></span>
-              </button>
-            </form>
+      <section class="login-content">
+        <div class="login-content-inner">
+          <div class="login-mobile-brand">${logoMark('h-9 w-9 rounded-xl')}<strong>Sahelny</strong></div>
+          <div class="login-heading">
+            <span class="login-kicker">WELCOME BACK</span>
+            <h2>Sign in to your workspace</h2>
+            <p>Choose your workspace and continue where you left off.</p>
           </div>
 
-          <div class="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-            <div class="flex items-center justify-between">
-              <p class="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Demo access</p>
-              <span class="text-[0.62rem] text-slate-400">Click to fill</span>
+          <form class="login-form" id="login-form" novalidate>
+            <div id="login-error" class="hidden items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-medium text-rose-700" role="alert">
+              ${icon('x-circle', 'mt-0.5 h-4 w-4 shrink-0')}
+              <span data-error-text></span>
             </div>
-            <div class="mt-2.5 grid gap-2 sm:grid-cols-2">
-              ${DEMO_ACCOUNTS.map(
-                (account) => `<button type="button" class="rounded-lg border border-slate-200 px-3 py-2 text-left transition hover:border-slate-300 hover:bg-slate-50" data-demo-user="${account.username}" data-demo-password="${account.password}">
-                  <span class="block text-[0.68rem] font-semibold text-slate-700">${escapeHTML(account.role)}</span>
-                  <span class="mt-0.5 block text-[0.62rem] text-slate-400">${escapeHTML(account.username)} · ${escapeHTML(account.password)}</span>
-                </button>`,
-              ).join('')}
+            <div>
+              <label class="field-label" for="username">Username</label>
+              <div class="login-input-wrap">${icon('user', 'h-4 w-4')}<input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required /></div>
+            </div>
+            <div>
+              <label class="field-label" for="password">Password</label>
+              <div class="login-input-wrap">${icon('lock', 'h-4 w-4')}<input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button type="button" id="toggle-password" class="login-password-toggle" aria-label="Show password">
+                  <span data-eye-show>${icon('eye', 'h-4 w-4')}</span><span data-eye-hide class="hidden">${icon('eye-off', 'h-4 w-4')}</span>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-full login-submit" id="login-button">
+              <span data-button-label>Sign in securely</span><span data-button-spinner class="hidden sahelny-spinner"></span>${icon('arrow-right', 'h-4 w-4')}
+            </button>
+          </form>
+
+          <div class="login-demo">
+            <div class="login-demo-heading"><div><span class="login-kicker">QUICK START</span><h3>Explore the demo</h3></div><span class="login-demo-pill">4 ROLES</span></div>
+            <p class="login-demo-copy">Select a role to fill its demo credentials automatically.</p>
+            <div class="login-demo-grid">
+              ${DEMO_ACCOUNTS.map((account) => `<button type="button" class="login-demo-card" data-demo-user="${account.username}" data-demo-password="${account.password}">
+                <span class="login-demo-avatar">${account.initials}</span><span class="login-demo-details"><strong>${escapeHTML(account.role)}</strong><small>${escapeHTML(account.username)}</small></span>${icon('chevron-right', 'h-4 w-4')}
+              </button>`).join('')}
             </div>
           </div>
-
-          <p class="mt-4 text-center text-[0.62rem] text-slate-400">Synthetic demo data. Not connected to a real bank or insurer.</p>
+          <p class="login-disclaimer"><span>${icon('info', 'h-3.5 w-3.5')}</span> Synthetic demo data. Not connected to a real bank or insurer.</p>
         </div>
-      </main>
+      </section>
     </div>
   `;
 
@@ -110,7 +113,7 @@ export function renderLogin(root, { onLogin }) {
       password.value = demoButton.dataset.demoPassword;
       clearError();
       password.focus();
-      toast(`Loaded ${demoButton.dataset.demoUser}.`, 'info', 2200);
+      toast(`Demo credentials loaded for ${demoButton.dataset.demoUser}. Press “Sign in securely” to continue.`, 'info', 3000);
     });
   });
 
@@ -139,7 +142,7 @@ export function renderLogin(root, { onLogin }) {
       password.select();
     } finally {
       button.disabled = false;
-      buttonLabel.textContent = 'Sign in';
+      buttonLabel.textContent = 'Sign in securely';
       buttonSpinner.classList.add('hidden');
       username.disabled = false;
       password.disabled = false;
