@@ -1,0 +1,971 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2026-11-29T08:58:26.394Z",
+  "engine": "fallback",
+  "models": {
+    "chat": "qwen2.5:1.5b",
+    "embedding": "nomic-embed-text"
+  },
+  "rules": 30,
+  "cases": [
+    {
+      "id": "loan-personal-dti-pass",
+      "name": "Personal loan with passing DTI but incomplete credit evidence",
+      "kind": "loan",
+      "category": "LOAN",
+      "engine": "fallback",
+      "score": 76.25,
+      "summary": "Referral recommended after 15 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 9 missing evidence item(s). Key missing evidence: BNK-06 Income Stability & Employment Tenure Verification; BNK-07 Salary Domiciliation Commitment (Engagement de Domiciliation). Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 81,
+        "llmMs": 0,
+        "totalMs": 81
+      },
+      "retrieval": {
+        "applicable": 15,
+        "returned": 15,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "BNK-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-02",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-03",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-08",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-10",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "loan-personal-dti-fail",
+      "name": "Personal loan breach of the 40% DTI ceiling",
+      "kind": "loan",
+      "category": "LOAN",
+      "engine": "fallback",
+      "score": 56.25,
+      "summary": "Rejection recommended after 15 rules. 1 critical failure(s), 0 high failure(s), 0 low failure(s), 11 missing evidence item(s). Key failures: BNK-01 Debt-to-Income Ratio Ceiling (Taux d'Endettement <= 40%). Key missing evidence: BNK-06 Income Stability & Employment Tenure Verification; BNK-08 Loan-to-Value (LTV) & Personal Down Payment (Autofinancement). Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 57,
+        "llmMs": 0,
+        "totalMs": 58
+      },
+      "retrieval": {
+        "applicable": 15,
+        "returned": 15,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "BNK-01",
+          "severity": "BLOCKER",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-03",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-04",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-08",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-12",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "correct": true
+      }
+    },
+    {
+      "id": "loan-auto-collateral",
+      "name": "Auto loan with missing insurance and down-payment evidence",
+      "kind": "loan",
+      "category": "LOAN",
+      "engine": "fallback",
+      "score": 71.25,
+      "summary": "Referral recommended after 15 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 11 missing evidence item(s). Key missing evidence: BNK-08 Loan-to-Value (LTV) & Personal Down Payment (Autofinancement); BNK-06 Income Stability & Employment Tenure Verification. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 13,
+        "llmMs": 0,
+        "totalMs": 13
+      },
+      "retrieval": {
+        "applicable": 15,
+        "returned": 15,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "BNK-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-05",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-08",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-09",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-12",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "loan-home-missing-title",
+      "name": "Housing loan with missing property title and valuation",
+      "kind": "loan",
+      "category": "LOAN",
+      "engine": "fallback",
+      "score": 68.75,
+      "summary": "Referral recommended after 15 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 12 missing evidence item(s). Key missing evidence: BNK-11 Real Estate Title & Mortgage Guarantee (Hypothèque / Promesse); BNK-06 Income Stability & Employment Tenure Verification. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 19,
+        "llmMs": 0,
+        "totalMs": 19
+      },
+      "retrieval": {
+        "applicable": 15,
+        "returned": 15,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "BNK-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-05",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-08",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-09",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-11",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "loan-personal-not-applicable",
+      "name": "Unsecured personal loan where collateral rules do not apply",
+      "kind": "loan",
+      "category": "LOAN",
+      "engine": "fallback",
+      "score": 76.25,
+      "summary": "Referral recommended after 15 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 9 missing evidence item(s). Key missing evidence: BNK-06 Income Stability & Employment Tenure Verification; BNK-07 Salary Domiciliation Commitment (Engagement de Domiciliation). Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 18,
+        "llmMs": 0,
+        "totalMs": 19
+      },
+      "retrieval": {
+        "applicable": 15,
+        "returned": 15,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "BNK-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-05",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-08",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-11",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "BNK-15",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-motor-complete",
+      "name": "Motor insurance with matching carte grise and prior attestation",
+      "kind": "insurance",
+      "category": "MOTOR",
+      "engine": "fallback",
+      "score": 93.75,
+      "summary": "Referral recommended after 9 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 2 missing evidence item(s). Key missing evidence: INS-02 Mandatory Contract Elements; INS-03 Prominent Typography for Exclusions & Nullities. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 19,
+        "llmMs": 0,
+        "totalMs": 19
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-05",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-07",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-08",
+          "severity": "MAJOR",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-09",
+          "severity": "MAJOR",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-motor-bonus-no-proof",
+      "name": "Motor insurance claiming a Bonus-Malus discount without attestation",
+      "kind": "insurance",
+      "category": "MOTOR",
+      "engine": "fallback",
+      "score": 83.75,
+      "summary": "Referral recommended after 9 rules. 0 critical failure(s), 1 high failure(s), 0 low failure(s), 2 missing evidence item(s). Key failures: INS-08 Tunisian Bonus-Malus Scale Verification. Key missing evidence: INS-02 Mandatory Contract Elements; INS-03 Prominent Typography for Exclusions & Nullities. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 19,
+        "llmMs": 0,
+        "totalMs": 19
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-05",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-07",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-08",
+          "severity": "MAJOR",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-09",
+          "severity": "MAJOR",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-02",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-motor-rc-missing",
+      "name": "Motor insurance with no statutory RC coverage",
+      "kind": "insurance",
+      "category": "MOTOR",
+      "engine": "fallback",
+      "score": 72.5,
+      "summary": "Rejection recommended after 9 rules. 1 critical failure(s), 0 high failure(s), 0 low failure(s), 4 missing evidence item(s). Key failures: INS-07 Mandatory Motor Third-Party Liability (RC). Key missing evidence: INS-09 Vehicle Identification & Fiscal Horsepower Match; INS-02 Mandatory Contract Elements. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 14,
+        "llmMs": 0,
+        "totalMs": 14
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-07",
+          "severity": "BLOCKER",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-08",
+          "severity": "MAJOR",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-09",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-02",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-03",
+          "severity": "MAJOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-health-complete",
+      "name": "Health insurance with CNAM evidence and no claim",
+      "kind": "insurance",
+      "category": "HEALTH",
+      "engine": "fallback",
+      "score": 92.5,
+      "summary": "Referral recommended after 9 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 3 missing evidence item(s). Key missing evidence: INS-12 Group Policy Subscriber Notice & Eligibility; INS-02 Mandatory Contract Elements. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 13,
+        "llmMs": 0,
+        "totalMs": 13
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 3,
+        "criticalReturned": 3,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-05",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-10",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-11",
+          "severity": "MINOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-12",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-health-identity-gap",
+      "name": "Health insurance with failed identity verification",
+      "kind": "insurance",
+      "category": "HEALTH",
+      "engine": "fallback",
+      "score": 88.75,
+      "summary": "Referral recommended after 9 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 4 missing evidence item(s). Key missing evidence: INS-05 Intentional Misrepresentation & Bad Faith; INS-12 Group Policy Subscriber Notice & Eligibility. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 18,
+        "llmMs": 0,
+        "totalMs": 18
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 3,
+        "criticalReturned": 3,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-05",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-10",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-11",
+          "severity": "MINOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-12",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-02",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-work-contract",
+      "name": "Work insurance with contract but missing CNAM affiliation proof",
+      "kind": "insurance",
+      "category": "WORK",
+      "engine": "fallback",
+      "score": 88.75,
+      "summary": "Referral recommended after 9 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 4 missing evidence item(s). Key missing evidence: INS-13 Mandatory Work Accident & Occupational Disease Coverage; INS-15 Employer Civil Liability (RC Employeur) Top-Up Consistency. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 14,
+        "llmMs": 0,
+        "totalMs": 14
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-01",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-05",
+          "severity": "BLOCKER",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-13",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-14",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-15",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    },
+    {
+      "id": "insurance-work-missing-contract",
+      "name": "Work insurance with no work contract or CNAM affiliation evidence",
+      "kind": "insurance",
+      "category": "WORK",
+      "engine": "fallback",
+      "score": 85,
+      "summary": "Referral recommended after 9 rules. 0 critical failure(s), 0 high failure(s), 0 low failure(s), 5 missing evidence item(s). Key missing evidence: INS-13 Mandatory Work Accident & Occupational Disease Coverage; INS-15 Employer Civil Liability (RC Employeur) Top-Up Consistency. Deterministic fallback evaluation used.",
+      "timings": {
+        "retrievalMs": 13,
+        "llmMs": 0,
+        "totalMs": 13
+      },
+      "retrieval": {
+        "applicable": 9,
+        "returned": 9,
+        "missing": [],
+        "extra": [],
+        "criticalApplicable": 4,
+        "criticalReturned": 4,
+        "mode": "vector"
+      },
+      "verdictChecks": [
+        {
+          "ruleId": "INS-05",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-13",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-14",
+          "severity": "MAJOR",
+          "expected": "NOT_APPLICABLE",
+          "observed": "NOT_APPLICABLE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-15",
+          "severity": "MINOR",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        },
+        {
+          "ruleId": "INS-02",
+          "severity": "BLOCKER",
+          "expected": "INSUFFICIENT_EVIDENCE",
+          "observed": "INSUFFICIENT_EVIDENCE",
+          "correct": true,
+          "falsePass": false,
+          "criticalFalsePass": false
+        }
+      ],
+      "recommendation": {
+        "expected": "REFER",
+        "observed": "REFER",
+        "correct": true
+      }
+    }
+  ],
+  "repetitions": 1,
+  "metrics": {
+    "engine": "fallback",
+    "cases": 12,
+    "labeledRules": 60,
+    "retrieval": {
+      "expectedRules": 138,
+      "returnedRules": 138,
+      "missingRules": 0,
+      "extraRules": 0,
+      "precision": 1,
+      "recall": 1,
+      "criticalRecall": 1,
+      "modes": [
+        "vector"
+      ]
+    },
+    "verdicts": {
+      "accuracy": 1,
+      "correct": 60,
+      "total": 60,
+      "criticalAccuracy": 1,
+      "criticalCorrect": 27,
+      "criticalTotal": 27,
+      "criticalFalsePasses": 0,
+      "falsePasses": 0,
+      "distribution": {
+        "PASS": 17,
+        "INSUFFICIENT_EVIDENCE": 30,
+        "NOT_APPLICABLE": 10,
+        "FAIL": 3
+      },
+      "failures": []
+    },
+    "recommendations": {
+      "accuracy": 1,
+      "correct": 12,
+      "total": 12,
+      "distribution": {
+        "REFER": 10,
+        "REJECT": 2
+      }
+    },
+    "latencyMs": {
+      "total": {
+        "mean": 25,
+        "p50": 18,
+        "p95": 81
+      },
+      "retrieval": {
+        "mean": 25,
+        "p50": 18,
+        "p95": 81
+      },
+      "llm": null
+    },
+    "fallbackRuns": 12,
+    "fallbackRate": 1
+  }
+}

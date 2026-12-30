@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071326" />
+    <meta name="description" content="Sahelny — bancassurance and banking window portal demo." />
+    <title>Sahelny — Bancassurance Portal</title>
+    <script>
+      if (window.location.protocol === 'file:') {
+        window.location.replace('http://localhost:3000/');
+      }
+    </script>
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: '#f4f7fb',
+                100: '#e7eef7',
+                200: '#c9d8ea',
+                300: '#9cb5d4',
+                400: '#668bb8',
+                500: '#436b9b',
+                600: '#315380',
+                700: '#284268',
+                800: '#1b3150',
+                900: '#10233f',
+                950: '#071326',
+              },
+              brand: {
+                50: '#ecfdf7',
+                100: '#d1faeb',
+                200: '#a7f3d8',
+                300: '#6ee7bf',
+                400: '#34d39f',
+                500: '#10b981',
+                600: '#0f9d76',
+                700: '#0b7d61',
+                800: '#0a624f',
+                900: '#095143',
+              },
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              lift: '0 26px 70px -34px rgba(2, 15, 40, 0.35)',
+              soft: '0 18px 50px -28px rgba(15, 23, 42, 0.25)',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+    <div id="app">
+      <div class="grid min-h-screen place-items-center bg-slate-50">
+        <div class="flex items-center gap-3 text-slate-500">
+          <span class="sahelny-spinner" aria-hidden="true"></span>
+          <span class="text-sm font-medium">Opening Sahelny...</span>
+        </div>
+      </div>
+    </div>
+    <div id="toast-root" class="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4 sm:items-end sm:px-6" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

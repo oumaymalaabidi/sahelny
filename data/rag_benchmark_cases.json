@@ -1,0 +1,521 @@
+{
+  "version": "1.0.0",
+  "description": "Synthetic labelled RAG benchmark for the Sahelny underwriting evaluator. Labels are evidence-based expectations for the demo rulebook, not legal advice.",
+  "cases": [
+    {
+      "id": "loan-personal-dti-pass",
+      "name": "Personal loan with passing DTI but incomplete credit evidence",
+      "kind": "loan",
+      "category": "LOAN",
+      "client": {
+        "id": 1,
+        "firstName": "Ahmed",
+        "lastName": "Ben Ali",
+        "cin": "12345678",
+        "phone": "+216 22 145 780",
+        "balance": 12450.75,
+        "profileData": {}
+      },
+      "loan": { "amount": 20000, "durationMonths": 48, "loanType": "personal" },
+      "computed": { "monthlyPayment": 502.463, "debtRatio": 0.1436, "monthlySalary": 3500, "annualRate": 9.5 },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 14, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": { "netSalary": 3500 },
+        "affordability": { "monthlyPayment": 502.463, "debtRatio": 0.1436, "monthlySalary": 3500 },
+        "documents": [{ "label": "Fiche de paie", "checks": [{ "id": "cin_match", "status": "pass" }] }]
+      },
+      "documents": [
+        { "type": "salary_slip", "fileName": "salary_slip.pdf", "confidence": 94, "textExcerpt": "FICHE DE PAIE - Salaire net a payer 3500 TND - CIN 12345678" },
+        { "type": "loan_contract", "fileName": "loan_contract.pdf", "confidence": 92, "textExcerpt": "CONTRAT DE PRET - Montant 20000 TND" }
+      ],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "BNK-01": "PASS",
+          "BNK-02": "INSUFFICIENT_EVIDENCE",
+          "BNK-03": "INSUFFICIENT_EVIDENCE",
+          "BNK-08": "NOT_APPLICABLE",
+          "BNK-10": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "loan-personal-dti-fail",
+      "name": "Personal loan breach of the 40% DTI ceiling",
+      "kind": "loan",
+      "category": "LOAN",
+      "client": {
+        "id": 2,
+        "firstName": "Fatma",
+        "lastName": "Trabelsi",
+        "cin": "23456789",
+        "phone": "+216 98 223 117",
+        "balance": 8320.5,
+        "profileData": {}
+      },
+      "loan": { "amount": 65000, "durationMonths": 60, "loanType": "auto" },
+      "computed": { "monthlyPayment": 1333.575, "debtRatio": 0.4445, "monthlySalary": 3000, "annualRate": 8.5 },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 14, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": { "netSalary": 3000 },
+        "affordability": { "monthlyPayment": 1333.575, "debtRatio": 0.4445, "monthlySalary": 3000 },
+        "documents": [{ "label": "Fiche de paie", "checks": [{ "id": "cin_match", "status": "pass" }] }]
+      },
+      "documents": [
+        { "type": "salary_slip", "fileName": "salary_slip.pdf", "confidence": 93, "textExcerpt": "FICHE DE PAIE - Salaire net 3000 TND - CIN 23456789" },
+        { "type": "loan_contract", "fileName": "loan_contract.pdf", "confidence": 91, "textExcerpt": "CONTRAT DE PRET - Montant 65000 TND" }
+      ],
+      "expected": {
+        "recommendation": "REJECT",
+        "verdicts": {
+          "BNK-01": "FAIL",
+          "BNK-03": "INSUFFICIENT_EVIDENCE",
+          "BNK-04": "INSUFFICIENT_EVIDENCE",
+          "BNK-08": "INSUFFICIENT_EVIDENCE",
+          "BNK-12": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "loan-auto-collateral",
+      "name": "Auto loan with missing insurance and down-payment evidence",
+      "kind": "loan",
+      "category": "LOAN",
+      "client": {
+        "id": 5,
+        "firstName": "Youssef",
+        "lastName": "Jlassi",
+        "cin": "56789012",
+        "phone": "+216 94 331 806",
+        "balance": 15200,
+        "profileData": {}
+      },
+      "loan": { "amount": 45000, "durationMonths": 48, "loanType": "auto" },
+      "computed": { "monthlyPayment": 1109.174, "debtRatio": 0.2465, "monthlySalary": 4500, "annualRate": 8.5 },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 14, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": { "netSalary": 4500 },
+        "affordability": { "monthlyPayment": 1109.174, "debtRatio": 0.2465, "monthlySalary": 4500 },
+        "documents": [{ "label": "Fiche de paie", "checks": [{ "id": "cin_match", "status": "pass" }] }]
+      },
+      "documents": [
+        { "type": "salary_slip", "fileName": "salary_slip.pdf", "confidence": 95, "textExcerpt": "FICHE DE PAIE - Salaire net 4500 TND - CIN 56789012" },
+        { "type": "loan_contract", "fileName": "loan_contract.pdf", "confidence": 90, "textExcerpt": "CONTRAT DE PRET AUTO - Montant 45000 TND" }
+      ],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "BNK-01": "PASS",
+          "BNK-05": "INSUFFICIENT_EVIDENCE",
+          "BNK-08": "INSUFFICIENT_EVIDENCE",
+          "BNK-09": "INSUFFICIENT_EVIDENCE",
+          "BNK-12": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "loan-home-missing-title",
+      "name": "Housing loan with missing property title and valuation",
+      "kind": "loan",
+      "category": "LOAN",
+      "client": {
+        "id": 7,
+        "firstName": "Karim",
+        "lastName": "Haddad",
+        "cin": "78901234",
+        "phone": "+216 97 312 440",
+        "balance": 9200,
+        "profileData": {}
+      },
+      "loan": { "amount": 60000, "durationMonths": 72, "loanType": "home" },
+      "computed": { "monthlyPayment": 1037.407, "debtRatio": 0.273, "monthlySalary": 3800, "annualRate": 7.5 },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 14, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": { "netSalary": 3800 },
+        "affordability": { "monthlyPayment": 1037.407, "debtRatio": 0.273, "monthlySalary": 3800 },
+        "documents": [{ "label": "Fiche de paie", "checks": [{ "id": "cin_match", "status": "pass" }] }]
+      },
+      "documents": [{ "type": "salary_slip", "fileName": "salary_slip.pdf", "confidence": 92, "textExcerpt": "FICHE DE PAIE - Salaire net 3800 TND - CIN 78901234" }],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "BNK-01": "PASS",
+          "BNK-05": "INSUFFICIENT_EVIDENCE",
+          "BNK-08": "INSUFFICIENT_EVIDENCE",
+          "BNK-09": "INSUFFICIENT_EVIDENCE",
+          "BNK-11": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "loan-personal-not-applicable",
+      "name": "Unsecured personal loan where collateral rules do not apply",
+      "kind": "loan",
+      "category": "LOAN",
+      "client": {
+        "id": 9,
+        "firstName": "Nabil",
+        "lastName": "Mzoughi",
+        "cin": "90123456",
+        "phone": "+216 29 884 703",
+        "balance": 500,
+        "profileData": {}
+      },
+      "loan": { "amount": 30000, "durationMonths": 48, "loanType": "personal" },
+      "computed": { "monthlyPayment": 753.694, "debtRatio": 0.2512, "monthlySalary": 3000, "annualRate": 9.5 },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 14, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": { "netSalary": 3000 },
+        "affordability": { "monthlyPayment": 753.694, "debtRatio": 0.2512, "monthlySalary": 3000 },
+        "documents": [{ "label": "Fiche de paie", "checks": [{ "id": "cin_match", "status": "pass" }] }]
+      },
+      "documents": [{ "type": "salary_slip", "fileName": "salary_slip.pdf", "confidence": 89, "textExcerpt": "FICHE DE PAIE - Salaire net 3000 TND - CIN 90123456" }],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "BNK-01": "PASS",
+          "BNK-05": "NOT_APPLICABLE",
+          "BNK-08": "NOT_APPLICABLE",
+          "BNK-11": "NOT_APPLICABLE",
+          "BNK-15": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "insurance-motor-complete",
+      "name": "Motor insurance with matching carte grise and prior attestation",
+      "kind": "insurance",
+      "category": "MOTOR",
+      "client": {
+        "id": 1,
+        "firstName": "Ahmed",
+        "lastName": "Ben Ali",
+        "cin": "12345678",
+        "phone": "+216 22 145 780",
+        "balance": 12450.75,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "plate": "198 TUN 4521",
+          "vin": "1HGCM82633A004352",
+          "fiscalCv": 6,
+          "brand": "Peugeot",
+          "model": "208",
+          "bonusClass": 4,
+          "coverageFormula": "tiers_plus"
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 7, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": {},
+        "documents": [{
+          "label": "Carte grise",
+          "checks": [
+            { "id": "plate_match", "status": "pass" },
+            { "id": "vin_match", "status": "pass" }
+          ]
+        }]
+      },
+      "documents": [
+        { "type": "carte_grise", "fileName": "carte_grise.pdf", "confidence": 93, "textExcerpt": "CARTE GRISE - Matricule 198 TUN 4521 - VIN 1HGCM82633A004352 - CIN 12345678" },
+        { "type": "prior_attestation", "fileName": "attestation.pdf", "confidence": 92, "textExcerpt": "ATTESTATION D'ASSURANCE - Bonus-Malus Classe 4 - Matricule 198 TUN 4521" }
+      ],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "INS-01": "PASS",
+          "INS-05": "PASS",
+          "INS-07": "PASS",
+          "INS-08": "PASS",
+          "INS-09": "PASS"
+        }
+      }
+    },
+    {
+      "id": "insurance-motor-bonus-no-proof",
+      "name": "Motor insurance claiming a Bonus-Malus discount without attestation",
+      "kind": "insurance",
+      "category": "MOTOR",
+      "client": {
+        "id": 7,
+        "firstName": "Karim",
+        "lastName": "Haddad",
+        "cin": "78901234",
+        "phone": "+216 97 312 440",
+        "balance": 9200,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "plate": "420 TUN 7712",
+          "vin": "1FTFW1ET5DFC10312",
+          "fiscalCv": 8,
+          "brand": "Ford",
+          "model": "Ranger",
+          "bonusClass": 2,
+          "coverageFormula": "tiers_plus"
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 6, "mandatoryFailed": 0, "warnings": 1 },
+        "extracted": {},
+        "documents": [{
+          "label": "Carte grise",
+          "checks": [
+            { "id": "plate_match", "status": "pass" },
+            { "id": "vin_match", "status": "pass" }
+          ]
+        }]
+      },
+      "documents": [
+        { "type": "carte_grise", "fileName": "carte_grise.pdf", "confidence": 91, "textExcerpt": "CARTE GRISE - Matricule 420 TUN 7712 - VIN 1FTFW1ET5DFC10312 - CIN 78901234" }
+      ],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "INS-05": "PASS",
+          "INS-07": "PASS",
+          "INS-08": "FAIL",
+          "INS-09": "PASS",
+          "INS-02": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "insurance-motor-rc-missing",
+      "name": "Motor insurance with no statutory RC coverage",
+      "kind": "insurance",
+      "category": "MOTOR",
+      "client": {
+        "id": 15,
+        "firstName": "Mehdi",
+        "lastName": "Ben Salem",
+        "cin": "15234572",
+        "phone": "+216 92 336 501",
+        "balance": 17750,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "plate": "706 TUN 3345",
+          "vin": "SALVA2BG6FH123456",
+          "fiscalCv": 9,
+          "brand": "Land Rover",
+          "model": "Discovery",
+          "bonusClass": 6,
+          "coverageFormula": "none"
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": false,
+        "summary": { "mandatoryPassed": 5, "mandatoryFailed": 1, "warnings": 0 },
+        "extracted": {},
+        "documents": [{
+          "label": "Carte grise",
+          "checks": [
+            { "id": "plate_match", "status": "pass" },
+            { "id": "vin_match", "status": "pass" }
+          ]
+        }]
+      },
+      "documents": [
+        { "type": "carte_grise", "fileName": "carte_grise.pdf", "confidence": 90, "textExcerpt": "CARTE GRISE - Matricule 706 TUN 3345 - VIN SALVA2BG6FH123456 - CIN 15234572" }
+      ],
+      "expected": {
+        "recommendation": "REJECT",
+        "verdicts": {
+          "INS-07": "FAIL",
+          "INS-08": "PASS",
+          "INS-09": "INSUFFICIENT_EVIDENCE",
+          "INS-02": "INSUFFICIENT_EVIDENCE",
+          "INS-03": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "insurance-health-complete",
+      "name": "Health insurance with CNAM evidence and no claim",
+      "kind": "insurance",
+      "category": "HEALTH",
+      "client": {
+        "id": 4,
+        "firstName": "Ines",
+        "lastName": "Bouazizi",
+        "cin": "45678901",
+        "phone": "+216 27 664 903",
+        "balance": 6780,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "cnamId": "76543210",
+          "regime": "complementaire_cnam",
+          "beneficiaryType": "individual",
+          "dependents": 0,
+          "apci": false
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 7, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": {},
+        "documents": [{ "label": "CNAM", "checks": [{ "id": "cnam_match", "status": "pass" }] }]
+      },
+      "documents": [
+        { "type": "health_document", "fileName": "cnam.pdf", "confidence": 94, "textExcerpt": "CNAM ATTESTATION D'AFFILIATION - Matricule 76543210 - CIN 45678901" }
+      ],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "INS-01": "PASS",
+          "INS-05": "PASS",
+          "INS-10": "NOT_APPLICABLE",
+          "INS-11": "NOT_APPLICABLE",
+          "INS-12": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "insurance-health-identity-gap",
+      "name": "Health insurance with failed identity verification",
+      "kind": "insurance",
+      "category": "HEALTH",
+      "client": {
+        "id": 16,
+        "firstName": "Leila",
+        "lastName": "Dridi",
+        "cin": "16234573",
+        "phone": "+216 54 771 209",
+        "balance": 950,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "cnamId": "11009988",
+          "regime": "premier_dinar",
+          "beneficiaryType": "individual",
+          "dependents": 0,
+          "apci": true
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": false,
+        "summary": { "mandatoryPassed": 3, "mandatoryFailed": 2, "warnings": 0 },
+        "extracted": {},
+        "documents": []
+      },
+      "documents": [],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "INS-05": "INSUFFICIENT_EVIDENCE",
+          "INS-10": "NOT_APPLICABLE",
+          "INS-11": "NOT_APPLICABLE",
+          "INS-12": "INSUFFICIENT_EVIDENCE",
+          "INS-02": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "insurance-work-contract",
+      "name": "Work insurance with contract but missing CNAM affiliation proof",
+      "kind": "insurance",
+      "category": "WORK",
+      "client": {
+        "id": 13,
+        "firstName": "Anis",
+        "lastName": "Ferchichi",
+        "cin": "13234570",
+        "phone": "+216 99 312 044",
+        "balance": 23600,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "employer": "Batir Plus",
+          "fiscalId": "1011123K",
+          "jobTitle": "Ingenieur travaux",
+          "sector": "construction_industrial",
+          "annualSalary": 57600,
+          "contractStartDate": "2015-08-17"
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": true,
+        "summary": { "mandatoryPassed": 6, "mandatoryFailed": 0, "warnings": 0 },
+        "extracted": {},
+        "documents": [{ "label": "Contrat de travail", "checks": [{ "id": "employer_match", "status": "pass" }] }]
+      },
+      "documents": [
+        { "type": "work_contract", "fileName": "work_contract.pdf", "confidence": 93, "textExcerpt": "CONTRAT DE TRAVAIL - Employeur Batir Plus - CIN 13234570" }
+      ],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "INS-01": "PASS",
+          "INS-05": "PASS",
+          "INS-13": "INSUFFICIENT_EVIDENCE",
+          "INS-14": "NOT_APPLICABLE",
+          "INS-15": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "id": "insurance-work-missing-contract",
+      "name": "Work insurance with no work contract or CNAM affiliation evidence",
+      "kind": "insurance",
+      "category": "WORK",
+      "client": {
+        "id": 17,
+        "firstName": "Sami",
+        "lastName": "Kort",
+        "cin": "17234574",
+        "phone": "+216 23 918 664",
+        "balance": 6000,
+        "profileData": {}
+      },
+      "insurance": {
+        "data": {
+          "employer": "Kort Services",
+          "fiscalId": "1213145M",
+          "jobTitle": "Technicien",
+          "sector": "construction_industrial",
+          "annualSalary": 33600,
+          "contractStartDate": "2019-03-11"
+        },
+        "existingPolicies": []
+      },
+      "verification": {
+        "passed": false,
+        "summary": { "mandatoryPassed": 2, "mandatoryFailed": 3, "warnings": 0 },
+        "extracted": {},
+        "documents": []
+      },
+      "documents": [],
+      "expected": {
+        "recommendation": "REFER",
+        "verdicts": {
+          "INS-05": "INSUFFICIENT_EVIDENCE",
+          "INS-13": "INSUFFICIENT_EVIDENCE",
+          "INS-14": "NOT_APPLICABLE",
+          "INS-15": "INSUFFICIENT_EVIDENCE",
+          "INS-02": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    }
+  ]
+}
